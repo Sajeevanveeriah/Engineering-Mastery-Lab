@@ -579,8 +579,8 @@ fn validate_generated_wrdata_command(
     }
     match analysis {
         GeneratedAnalysis::Ac => {
-            let mut pairs = expressions.chunks_exact(2);
-            for pair in &mut pairs {
+            let (pairs, remainder) = expressions.as_chunks::<2>();
+            for pair in pairs {
                 let magnitude = wrapped_vector_argument(&pair[0], "mag")
                     .ok_or_else(|| "ngspice AC wrdata vectors must be mag/ph pairs".to_string())?;
                 let phase = wrapped_vector_argument(&pair[1], "ph")
@@ -591,7 +591,7 @@ fn validate_generated_wrdata_command(
                     );
                 }
             }
-            if !pairs.remainder().is_empty() {
+            if !remainder.is_empty() {
                 return Err("ngspice AC wrdata vectors must be complete mag/ph pairs".into());
             }
         }

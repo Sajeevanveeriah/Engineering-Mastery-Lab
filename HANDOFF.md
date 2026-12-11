@@ -6,7 +6,7 @@ Build engineering learning paths, practical labs and a learner portfolio across 
 
 The `fix/dependency-advisories-20261212` branch upgrades React Router to 8.5.4 and Tauri to 2.13. The lockfiles resolve cookie 0.18.4 and glib 0.22.11 and no longer match the ten open Dependabot alerts checked. The desktop toolchain now requires Rust 1.94 because of the resolved Tauri plugins.
 
-The Academy lazy-loader test still checks the exact glob and deferred import; it now accepts Windows CRLF as well as LF. Rust formatting and locked Windows dependency resolution passed. This Windows host lacks the MSVC linker, so it cannot verify Rust compilation, native tests or desktop packaging. The Linux desktop build and release were not run.
+The AC circuit export checker uses fixed-size magnitude and phase pairs and still rejects an unmatched final vector. This addresses the Clippy error reported by all three hosted Rust jobs. The Academy lazy-loader test still checks the exact glob and deferred import; it now accepts Windows CRLF as well as LF. Rust formatting and locked Windows dependency resolution passed. This Windows host lacks the MSVC linker, so it cannot verify Rust compilation, native tests or desktop packaging. The Linux desktop build and release were not run.
 
 On Windows, the clean dependency install, type check, lint, all 888 unit tests and the web build passed. The build checked 2,665 formula expressions and generated the offline manifest for all 175 lessons. The npm audit found no vulnerabilities.
 
