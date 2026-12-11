@@ -2,6 +2,16 @@
 
 Build engineering learning paths, practical labs and a learner portfolio across the web and desktop apps.
 
+## Dependency update, 12 December 2026
+
+The `fix/dependency-advisories-20261212` branch upgrades React Router to 8.5.4 and Tauri to 2.13. The lockfiles resolve cookie 0.18.4 and glib 0.22.11 and no longer match the ten open Dependabot alerts checked. The desktop toolchain now requires Rust 1.94 because of the resolved Tauri plugins.
+
+The Academy lazy-loader test still checks the exact glob and deferred import; it now accepts Windows CRLF as well as LF. Rust formatting and locked Windows dependency resolution passed. This Windows host lacks the MSVC linker, so it cannot verify Rust compilation, native tests or desktop packaging. The Linux desktop build and release were not run.
+
+On Windows, the clean dependency install, type check, lint, all 888 unit tests and the web build passed. The build checked 2,665 formula expressions and generated the offline manifest for all 175 lessons. The npm audit found no vulnerabilities.
+
+Twelve local Playwright checks passed for redirects, deep links, navigation, responsive shortcuts and recovery of invalid saved progress. The full browser and visual suites were not run.
+
 ## Work at 5 November 2026
 
 Source baseline: [main at 2bf72138](https://github.com/Sajeevanveeriah/Engineering-Mastery-Lab/commit/2bf721383eac9f032b482331609efbda4f7c6aeb). Use the linked revision to distinguish these changes from later work.
@@ -24,7 +34,3 @@ Local commands declared in [package.json](package.json): `npm run typecheck`, `n
 Start with [.github/workflows/ci.yml](.github/workflows/ci.yml) for hosted check definitions. Confirm the run belongs to the commit under review.
 
 At the source revision, GitHub reported success across 7 check or status entries. [View checks](https://github.com/Sajeevanveeriah/Engineering-Mastery-Lab/commit/2bf721383eac9f032b482331609efbda4f7c6aeb/checks).
-
-## Next handoff
-
-When pausing, replace the dated snapshot with the active branch or revision, what changed, the checks actually run and their results, and the first unfinished action. Record any blocker or decision the next person needs. Keep private data and credentials out of this file.

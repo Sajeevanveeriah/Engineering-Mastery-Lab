@@ -5,7 +5,7 @@
 | Requirement | Version | Purpose |
 |---|---|---|
 | Node.js | 22.22+ | Frontend build and tests |
-| Rust (stable) | 1.77+ | Desktop shell (`src-tauri`) |
+| Rust (stable) | 1.94+ | Desktop shell (`src-tauri`) |
 | MSVC Build Tools + Windows SDK | VS 2022 | Windows linking |
 | Xcode command-line tools | current | macOS linking |
 | webkit2gtk 4.1 dev packages | current | Linux webview |
