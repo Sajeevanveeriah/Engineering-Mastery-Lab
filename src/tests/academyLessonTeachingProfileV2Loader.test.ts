@@ -61,7 +61,7 @@ describe("Academy lesson teaching profile V2 unit loader", () => {
       ),
       "utf8"
     );
-    expect(loaderSource).toContain(
+    expect(loaderSource.replaceAll("\r\n", "\n")).toContain(
       'import.meta.glob<AcademyLessonTeachingProfileV2UnitModule>(\n'
       + '    "../../data/academy/lessonTeachingProfilesV2/units/*.ts"\n'
       + "  )"

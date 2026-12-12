@@ -307,7 +307,7 @@ See
 Node.js 22.22 or newer is required.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -343,7 +343,7 @@ keyboard-focus, automated accessibility and reviewed visual-regression states.
 set for human inspection; a successful capture command is not itself a visual
 pass.
 
-Desktop development also needs the stable Rust toolchain and platform webview
+Desktop development needs Rust 1.94 or newer and the platform webview
 dependencies described in
 [Development Setup](docs/Development-Setup.md).
 
