@@ -440,3 +440,7 @@ engineering decision independently.
 ## Project handoff
 
 Read the [project handoff](HANDOFF.md) for current work, checks and the next step.
+
+## Dependency maintenance, 24 December 2026
+
+The web and desktop front ends share Vite 8.4.5 and the patched semver 6.3.2 dependency. Use npm ci at the repository root before building either target.
