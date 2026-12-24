@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { closeSync, ftruncateSync, openSync } from "node:fs";
+import { closeSync, ftruncateSync, openSync, writeFileSync } from "node:fs";
 import {
   createAsciiCubeStl,
   createLargeBinaryStl,
@@ -152,8 +152,11 @@ test("large STL import cancels promptly, terminates its worker and retains the p
   await input.setInputFiles({ name: "prior-model.stl", mimeType: "model/stl", buffer: Buffer.from(createAsciiCubeStl()) });
   await expect(page.getByText("12 triangles", { exact: true })).toBeVisible();
 
+  await page.getByRole("button", { name: "Choose file", exact: true }).click({ trial: true });
   const started = Date.now();
-  await input.setInputFiles({ name: "large-600k.stl", mimeType: "model/stl", buffer: Buffer.from(createLargeBinaryStl()) });
+  const largeStl = testInfo.outputPath("large-600k.stl");
+  writeFileSync(largeStl, createLargeBinaryStl());
+  await input.setInputFiles(largeStl);
   await expect(page.getByRole("status").filter({ hasText: /Reading file|Validating mesh|Building transferable render mesh/ })).toBeVisible();
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(page.getByText(/Mesh import cancelled/)).toBeVisible();

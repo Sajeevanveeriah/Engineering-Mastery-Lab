@@ -6,6 +6,8 @@ Build engineering learning paths, practical labs and a learner portfolio across 
 
 The web and desktop front ends share Vite 8.4.5 and the patched semver 6.3.2 dependency. Use npm ci at the repository root before building either target. The updated npm lockfiles returned no known vulnerabilities in the 24 December audit.
 
+The large STL cancellation check selects a real file instead of transferring 30 MB through the browser automation protocol. The five-second limit still includes generating the 600,000 triangles, writing the file, starting the import and cancelling it.
+
 ## Dependency update, 12 December 2026
 
 The `fix/dependency-advisories-20261212` branch upgrades React Router to 8.5.4 and Tauri to 2.13. The lockfiles resolve cookie 0.18.4 and glib 0.22.11 and no longer match the ten open Dependabot alerts checked. The desktop toolchain now requires Rust 1.94 because of the resolved Tauri plugins.
