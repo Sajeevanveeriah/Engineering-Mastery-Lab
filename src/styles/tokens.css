@@ -1,15 +1,15 @@
 :root {
-  --studio-bg: #f5f5f7;
+  --studio-bg: #f4f6f9;
   --studio-surface: #ffffff;
   --studio-surface-raised: #ffffff;
-  --studio-surface-inset: #ececf0;
-  --studio-ink: #1d1d1f;
-  --studio-muted: #5c5c63;
-  --studio-soft: #73737c;
-  --studio-line: #d8d8de;
-  --studio-line-strong: #a8a8b2;
-  --studio-cobalt: #0066cc;
-  --studio-cobalt-hover: #004f9e;
+  --studio-surface-inset: #e9eef5;
+  --studio-ink: #0f1e33;
+  --studio-muted: #4b5b70;
+  --studio-soft: #5f7087;
+  --studio-line: #d6dfeb;
+  --studio-line-strong: #9fb0c6;
+  --studio-cobalt: #1d4ed8;
+  --studio-cobalt-hover: #1e40af;
   --studio-cyan: #00798a;
   --studio-green: #087a55;
   --studio-amber: #8a4b08;

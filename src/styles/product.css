@@ -2713,16 +2713,21 @@ table {
   }
 
   .product-mobile-brand .product-brand__mark {
+    display: inline-grid;
+    place-items: center;
     width: 38px;
     height: 38px;
-    flex-basis: 38px;
+    flex: 0 0 38px;
+    padding: 0;
+    line-height: 1;
     border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
     background: var(--accent-soft);
     color: var(--accent);
   }
 
   .product-mobile-brand strong {
-    font-size: 0.8rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
   }
 
   .product-route-label {
@@ -2911,7 +2916,7 @@ table {
 
 @media (max-width: 420px) {
   .product-mobile-brand strong {
-    display: none;
+    font-size: 0.88rem;
   }
 
   .product-home > .page-header h1 {

@@ -44,43 +44,43 @@ export function Home() {
   if (entry.mode === "new") {
     return (
       <section className="page guided-home guided-home--new" data-learner-state="new">
-        <div className="guided-home__intro">
-          <p className="eyebrow">Engineering Mastery Lab</p>
-          <h1>Learn engineering from first principles, one clear lesson at a time.</h1>
-          <p>
-            Follow a dependency-ordered Academy from foundations to mechatronics,
-            robotics, autonomy, embedded intelligence and AI/ML.
-          </p>
-          <div className="guided-home__actions" aria-label="Start learning">
-            <Link className="btn primary guided-home__primary" to={entry.primaryRoute}>
-              Start from the beginning <Icon name="arrow-right" size={18} />
-            </Link>
-            <Link className="btn secondary" to="/learn/diagnostics">
-              Take a placement check
-            </Link>
-            <Link className="guided-home__tertiary" to="/learn?browse=1">
-              Browse the full curriculum
-            </Link>
+        <div className="guided-home__hero-grid">
+          <div className="guided-home__intro">
+            <h1>Learn engineering from first principles, one clear lesson at a time.</h1>
+            <p>
+              Follow a dependency-ordered Academy from foundations to mechatronics,
+              robotics, autonomy, embedded intelligence and AI/ML.
+            </p>
+            <div className="guided-home__actions" aria-label="Start learning">
+              <Link className="btn primary guided-home__primary" to={entry.primaryRoute}>
+                Start from the beginning <Icon name="arrow-right" size={18} />
+              </Link>
+              <Link className="btn secondary" to="/learn/diagnostics">
+                Take a placement check
+              </Link>
+              <Link className="guided-home__tertiary" to="/learn?browse=1">
+                Browse the full curriculum
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <section className="academy-path-preview" aria-labelledby="academy-preview-heading">
-          <div>
-            <p className="eyebrow">Your ordered pathway</p>
-            <h2 id="academy-preview-heading">From first principles to professional proof</h2>
-          </div>
-          <ol>
-            {academyCourses.map((course, index) => (
-              <li key={course.id} className={index === 0 ? "is-current" : ""}>
-                <span aria-hidden="true">{index + 1}</span>
-                <div>
-                  <strong>{course.title}</strong>
-                  <small>{index === 0 ? "Start here" : "Unlocks in order"}</small>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <section className="academy-path-preview" aria-labelledby="academy-preview-heading">
+            <div>
+              <h2 id="academy-preview-heading">From first principles to professional proof</h2>
+            </div>
+            <ol>
+              {academyCourses.map((course, index) => (
+                <li key={course.id} className={index === 0 ? "is-current" : ""}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  <div>
+                    <strong>{course.title}</strong>
+                    <small>{index === 0 ? "Start here" : "Unlocks in order"}</small>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
 
         <section className="guided-home__promises" aria-label="How the Academy works">
           {academyPromises.map((promise) => (
@@ -97,7 +97,6 @@ export function Home() {
   return (
     <section className="page guided-home guided-home--returning" data-learner-state="returning">
       <div className="guided-home__intro">
-        <p className="eyebrow">Continue learning</p>
         <h1>{entry.lessonTitle}</h1>
         <p>
           Continue because this is the next unfinished section in your ordered
